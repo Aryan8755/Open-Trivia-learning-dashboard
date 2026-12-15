@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Ink & Ledger: navy ink, warm paper, a single brass brand mark. */
+  --color-primary: #1d3557;
+  --color-primary-dark: #14263f;
+  --color-primary-soft: #e9eef4;
+  --color-background: #f7f4ee;
+  --color-surface: #ffffff;
+  --color-ink: #1b2430;
+  --color-muted: #5e6b78;
+  --color-line: #e3ded3;
+  --color-line-strong: #d8d2c6;
+  --color-faint: #f1eee7;
+  --color-accent: #a8864f;
+  --color-success: #2f7d5b;
+  --color-success-ink: #256b4d;
+  --color-success-soft: #eaf4ef;
+  --color-error: #b3261e;
+  --color-error-dark: #8f1d17;
+  --color-error-soft: #fbedea;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: #d8d2c6 transparent;
+    scrollbar-width: thin;
+  }
+
+  body {
+    @apply min-h-screen bg-background font-sans text-ink antialiased;
+    caret-color: var(--color-primary);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-primary-soft);
+    color: var(--color-ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #d8d2c6;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes question-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes segment-in {
+  from {
+    opacity: 0.35;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes check-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-rise-in {
+  animation: rise-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-question-in {
+  animation: question-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-segment-in {
+  animation: segment-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bar-in {
+  animation: segment-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-check-pop {
+  animation: check-pop 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-menu-in {
+  animation: menu-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-dialog-in {
+  animation: dialog-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 140ms ease-out both;
+}
+
+/* Reduced motion keeps color and state feedback but removes movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
